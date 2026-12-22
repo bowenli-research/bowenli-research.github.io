@@ -6,7 +6,7 @@ const $$ = selector => Array.from(document.querySelectorAll(selector));
 const bar = $("#mast");
 const menu = $("#menu");
 const nav = $("#nav");
-const navLinks = $$("#nav a, .contact-btn");
+const navLinks = $$("#nav a");
 if (location.protocol === "file:") {
   for (const a of $$('a[href^="./#"]')) a.href = "index.html" + a.hash;
 }
@@ -48,10 +48,7 @@ function initHome() {
       if (section.getBoundingClientRect().top <= y) idx = index;
     });
     if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3) {
-      const about = sections[sections.length - 2];
-      // On tall screens the last two targets can share a scroll position.
-      idx = location.hash === "#about" && about.getBoundingClientRect().top >= bar.offsetHeight - 4
-        ? sections.length - 2 : sections.length - 1;
+      idx = sections.length - 1;
     }
     links.forEach((a,i) => {
       if (i === idx) a.setAttribute("aria-current","location");
@@ -174,24 +171,4 @@ function initHome() {
   $(".switch").hidden = false;
   flip.hidden = false;
   render();
-
-  const emailBtn = $("#copy-email");
-  const email = $(".email a");
-  let timer;
-  emailBtn.hidden = false;
-  emailBtn.addEventListener("click",async () => {
-    try {
-      await navigator.clipboard.writeText(email.textContent);
-      $("#feedback").textContent = "Copied";
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(email);
-      const selected = window.getSelection();
-      selected.removeAllRanges();
-      selected.addRange(range);
-      $("#feedback").textContent = "Email selected for copying";
-    }
-    clearTimeout(timer);
-    timer = setTimeout(() => { $("#feedback").textContent = ""; },2400);
-  });
 }
