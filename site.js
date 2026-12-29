@@ -75,6 +75,9 @@ function initHome() {
     btn.addEventListener("click",() => {
       const key = btn.dataset.panel;
       activeTopic = key;
+      $("#related").textContent = key === "models"
+        ? "Browse mechanics and materials papers"
+        : "Browse related publications";
       $("#topic-title").textContent = btn.textContent.trim();
       $("#topic-content").replaceChildren(document.getElementById(key).content.cloneNode(true));
       $("#topic-art").className = "art " + key;
